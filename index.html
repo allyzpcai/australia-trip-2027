@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+   
+    <meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #131920 !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-active-hover: #35009e !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-control-selected-bg: #8575ff !important;
+  --qs-control-selected-hover-bg: #d2ccff !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #1a0015 !important;
+  --qs-gradient-automation-medium-stop: #d600ba !important;
+  --qs-gradient-automation-stop: #ff57e9 !important;
+  --qs-gradient-connection-light-stop: #2b0a00 !important;
+  --qs-gradient-connection-stop: #ff6a3d !important;
+  --qs-gradient-insight-light-stop: #19001d !important;
+  --qs-gradient-insight-stop: #ec70ff !important;
+  --qs-gradient-visualization-light-stop: #180030 !important;
+  --qs-gradient-visualization-stop: #bf80ff !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: #1b232d !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-progress-active: #8575ff !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 澳洲 雪梨＋墨爾本 (6/4-6/14)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        /*
+         * Print-first redesign. One restrained palette ("ink on paper" with a
+         * pine green primary and a copper accent) is used for every element so
+         * the printed pages look consistent from Day 2 through the appendix.
+         */
+        :root {
+            --paper: #f7f4ee;
+            --card: #ffffff;
+            --sand: #f1ece3;
+            --sand-deep: #e6dfd2;
+            --line: #e3dccf;
+            --ink: #25313a;
+            --ink-soft: #55616a;
+            --muted: #8d949a;
+            --pine: #2f5249;
+            --pine-soft: #557a70;
+            --pine-tint: #e8efeb;
+            --copper: #a5603a;
+            --copper-tint: #f6ece3;
+            --copper-line: #e3c7b2;
+            --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+            --sans: "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            padding: 24px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        a {
+            color: var(--pine);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(47, 82, 73, 0.25);
+        }
+
+        a:hover { border-bottom-color: var(--pine); }
+
+        strong { font-weight: 600; }
+
+        /* Emoji keep their original colours */
+        .emo {
+            font-weight: normal;
+        }
+
+        /* ---------- Masthead ---------- */
+        header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 4px 14px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        header h1 {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.7em;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            color: var(--ink);
+        }
+
+        header h1::before {
+            content: "TRAVEL ITINERARY";
+            display: block;
+            font-family: var(--sans);
+            font-size: 0.4em;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            color: var(--copper);
+            margin-bottom: 6px;
+        }
+
+        .flight-info {
+            text-align: right;
+            font-size: 0.82em;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: var(--copper-tint);
+            border-left: 3px solid var(--copper);
+            padding: 10px 16px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            font-size: 0.88em;
+            color: var(--ink);
+        }
+
+        .notice strong { color: var(--copper); }
+
+        /* ---------- Tab navigation (pure CSS radio) ---------- */
+        input[name="dtab"] { display: none; }
+
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+            background: var(--card);
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-nav label {
+            --grp: var(--muted);
+            padding: 6px 13px;
+            background: var(--sand);
+            color: var(--ink-soft);
+            border-radius: 6px;
+            border-bottom: 3px solid var(--grp);
+            cursor: pointer;
+            font-size: 0.84em;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-nav label:hover { background: var(--sand-deep); color: var(--ink); }
+
+        /* Each accommodation stop gets a muted marker from the same palette */
+        .tab-nav label.grp-lake { --grp: #6f8f8a; }
+        .tab-nav label.grp-salz { --grp: #a08a68; }
+        .tab-nav label.grp-inns { --grp: #7f8d6c; }
+        .tab-nav label.grp-ck   { --grp: #a6755a; }
+        .tab-nav label.grp-prag { --grp: #8f6b72; }
+        .tab-nav label.grp-wien { --grp: #61738a; }
+        .tab-nav label.lnk,
+        .tab-nav label.food,
+        .tab-nav label.wine { --grp: var(--copper); }
+        .tab-nav label.lnk { margin-left: auto; }
+
+        #d2:checked ~ .tab-nav label[for="d2"],
+        #d3:checked ~ .tab-nav label[for="d3"],
+        #d4:checked ~ .tab-nav label[for="d4"],
+        #d5:checked ~ .tab-nav label[for="d5"],
+        #d6:checked ~ .tab-nav label[for="d6"],
+        #d7:checked ~ .tab-nav label[for="d7"],
+        #d8:checked ~ .tab-nav label[for="d8"],
+        #d9:checked ~ .tab-nav label[for="d9"],
+        #d10:checked ~ .tab-nav label[for="d10"],
+        #d11:checked ~ .tab-nav label[for="d11"],
+        #d12:checked ~ .tab-nav label[for="d12"],
+        #dlnk:checked ~ .tab-nav label[for="dlnk"],
+        #dfood:checked ~ .tab-nav label[for="dfood"],
+        #ddine:checked ~ .tab-nav label[for="ddine"] {
+            background: var(--pine);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* ---------- Tab content ---------- */
+        .tab-content { display: none; }
+
+        #d2:checked ~ .tab-content.t2,
+        #d3:checked ~ .tab-content.t3,
+        #d4:checked ~ .tab-content.t4,
+        #d5:checked ~ .tab-content.t5,
+        #d6:checked ~ .tab-content.t6,
+        #d7:checked ~ .tab-content.t7,
+        #d8:checked ~ .tab-content.t8,
+        #d9:checked ~ .tab-content.t9,
+        #d10:checked ~ .tab-content.t10,
+        #d11:checked ~ .tab-content.t11,
+        #d12:checked ~ .tab-content.t12,
+        #dlnk:checked ~ .tab-content.tlnk,
+        #dfood:checked ~ .tab-content.tfood,
+        #ddine:checked ~ .tab-content.tdine { display: block; }
+
+        .day-card {
+            background: var(--card);
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            padding: 25px;
+        }
+
+        /* ---------- Rich day card ---------- */
+        .day-card-rich {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+            /* Slightly muted photos keep the page palette calm */
+            filter: saturate(0.85) contrast(1.02);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 26px 18px;
+            background: linear-gradient(transparent, rgba(22, 32, 38, 0.78));
+            color: #fff;
+        }
+
+        .hero-overlay h2 {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.55em;
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .hero-overlay p {
+            font-size: 0.95em;
+            letter-spacing: 0.04em;
+            opacity: 0.92;
+        }
+
+        .hero-overlay p::before {
+            content: "";
+            display: inline-block;
+            width: 18px;
+            height: 2px;
+            background: #e0b48f;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .day-body {
+            padding: 22px 26px 24px;
+        }
+
+        .accommodation-badge {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--ink-soft);
+            padding: 3px 12px 3px 10px;
+            border-left: 3px solid var(--pine);
+            border-radius: 0 4px 4px 0;
+            font-size: 0.8em;
+            letter-spacing: 0.03em;
+            margin-bottom: 18px;
+        }
+
+        /* ---------- Timeline ---------- */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            /* Centred on the dots: 28px padding - 25px dot offset + 13px / 2 - 0.5px */
+            left: 9px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: var(--line);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 7px;
+            /* Pseudo-elements are not matched by "*", so set the box model
+               explicitly: 13px outer size including the 2px border. */
+            box-sizing: border-box;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 2px solid var(--pine-soft);
+        }
+
+        .timeline-item.highlight::before {
+            background: var(--copper);
+            border-color: var(--copper);
+            box-shadow: 0 0 0 3px var(--copper-tint);
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: var(--pine);
+            min-width: 50px;
+            font-size: 0.88em;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+        }
+
+        .timeline-item.highlight .timeline-time { color: var(--copper); }
+
+        .timeline-content strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--ink);
+        }
+
+        .timeline-content p {
+            font-size: 0.87em;
+            color: var(--ink-soft);
+        }
+
+        /* Optional itinerary items */
+        .opt,
+        .opt a { color: var(--muted); }
+
+        /* Tickets already purchased */
+        .booked {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 0 8px;
+            border-radius: 3px;
+            border: 1px solid var(--pine-soft);
+            color: var(--pine);
+            font-size: 0.74em;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            vertical-align: 2px;
+        }
+
+        .booked::before { content: "\2713\00a0"; }
+
+        /* ---------- Photo gallery ---------- */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .photo-gallery.two-col { grid-template-columns: repeat(2, 1fr); }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.85) contrast(1.02);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.04); }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(22, 32, 38, 0.75));
+            color: #fff;
+            padding: 16px 10px 6px;
+            font-size: 0.74em;
+            letter-spacing: 0.03em;
+            text-align: left;
+        }
+
+        /* ---------- Signature shot ---------- */
+        .mvp-highlight {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--pine-tint);
+            border-left: 3px solid var(--pine);
+            border-radius: 0 6px 6px 0;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+
+        .mvp-icon {
+            font-size: 1.5em;
+        }
+
+        .mvp-text strong {
+            display: block;
+            font-family: var(--serif);
+            color: var(--pine);
+            letter-spacing: 0.08em;
+            margin-bottom: 1px;
+        }
+
+        .mvp-text p {
+            font-size: 0.88em;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Info strip ---------- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 18px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 10px 8px;
+        }
+
+        .info-card + .info-card { border-left: 1px solid var(--line); }
+
+        .info-icon {
+            font-size: 1.2em;
+            margin-bottom: 2px;
+        }
+
+        .info-label {
+            font-size: 0.72em;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 0.9em;
+            color: var(--ink);
+        }
+
+        /* ---------- Warning ---------- */
+        .warning-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: var(--copper-tint);
+            border-left: 3px solid var(--copper);
+            border-radius: 0 6px 6px 0;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 0.86em;
+            color: var(--ink);
+        }
+
+        .warning-icon {
+            flex-shrink: 0;
+        }
+
+        /* ---------- Call to action ---------- */
+        .cta-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .cta-link a {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid var(--pine);
+            color: var(--pine);
+            border-radius: 6px;
+            font-size: 0.88em;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .cta-link a:hover { background: var(--pine); color: #fff; }
+
+        /* ---------- Generic panels (stays, wine notes, warnings) ---------- */
+        .panel {
+            background: var(--sand);
+            border-left: 3px solid var(--pine);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .panel.stay { margin-top: 18px; margin-bottom: 0; }
+        .panel.stay + .panel.stay { margin-top: 12px; }
+
+        .panel.panel-warn {
+            background: var(--copper-tint);
+            border-left-color: var(--copper);
+        }
+
+        .panel-title {
+            display: block;
+            font-family: var(--serif);
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .panel-warn .panel-title { color: var(--copper); }
+
+        .panel-text {
+            font-size: 0.9em;
+            margin-top: 8px;
+            color: var(--ink-soft);
+        }
+
+        .callout {
+            font-size: 0.88em;
+            margin-top: 12px;
+            background: var(--card);
+            color: var(--ink);
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+
+        .plain-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: var(--ink-soft);
+        }
+
+        .plain-list li {
+            padding: 7px 0;
+            border-bottom: 1px solid var(--sand-deep);
+        }
+
+        .panel-warn .plain-list li { border-bottom-color: var(--copper-line); }
+
+        .plain-list li:last-child { border-bottom: none; }
+
+        .plain-list li strong { color: var(--ink); }
+
+        .plain-list li.selected {
+            background: var(--card);
+            border-radius: 4px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-bottom: none;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tag {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: #fff;
+            background: var(--pine);
+            border-radius: 3px;
+            padding: 0 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .lead {
+            font-size: 0.9em;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        /* ---------- Appendix sections ---------- */
+        .links-section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 24px 26px;
+        }
+
+        .links-section + .links-section { margin-top: 16px; }
+
+        .links-section h2 {
+            font-family: var(--serif);
+            font-size: 1.25em;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 0.03em;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+
+        .links-section h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 40px;
+            height: 2px;
+            background: var(--copper);
+        }
+
+        .links-section * + h2 { margin-top: 26px; }
+
+        .links-section > ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .links-section > ul > li {
+            padding: 8px 0 8px 16px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            font-size: 0.94em;
+        }
+
+        .links-section > ul > li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 1.05em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--pine-soft);
+        }
+
+        .links-section > ul > li:last-child { border-bottom: none; }
+
+        /* ---------- Tables ---------- */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 0.86em;
+        }
+
+        .schedule-table thead { background: var(--pine); color: #fff; }
+
+        .schedule-table th {
+            padding: 9px 12px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .schedule-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+        .schedule-table td:first-child { color: var(--ink-soft); white-space: nowrap; }
+
+        .schedule-table tbody tr:hover { background: var(--sand); }
+
+        .schedule-table .highlight-row { background: var(--pine-tint); }
+        .schedule-table .highlight-row:hover { background: #dbe6e0; }
+
+        /* Tables nested in a sand panel use a lighter header */
+        .schedule-table.inner {
+            margin: 10px 0 0;
+            background: var(--card);
+        }
+
+        .schedule-table.inner thead {
+            background: var(--sand-deep);
+            color: var(--ink);
+        }
+
+        /* Lunch / dinner tables: keep opening hours on one line per <br> segment */
+        #food .schedule-table td:nth-child(4),
+        .hours-table td:nth-child(4) { white-space: nowrap; }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            header { flex-direction: column; align-items: flex-start; }
+            .flight-info { text-align: left; }
+            header h1 { font-size: 1.4em; }
+            .day-card { padding: 18px; }
+            .hero-image { height: 200px; }
+            .photo-gallery,
+            .photo-gallery.two-col { grid-template-columns: 1fr; }
+            .timeline { padding-left: 25px; }
+            .timeline::before { left: 6px; }
+            .tab-nav label.lnk { margin-left: 0; }
+        }
+
+        /* ---------- Print: every tab, each starting on a new page ---------- */
+        @media print {
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
+
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background: #fff;
+            }
+
+            .tab-nav, header, .notice, .no-print { display: none !important; }
+
+            .tab-content { display: block !important; }
+
+            .tab-content + .tab-content { break-before: page; }
+
+            .hero-image, .gallery-item, .timeline-item, img { break-inside: avoid; }
+
+            a { border-bottom: none; }
+        }
+
+        /*
+         * Compact print layout. The "printing" class is toggled by script
+         * on beforeprint/afterprint so the layout can be measured and each
+         * day tab scaled to fit a single A4 page.
+         */
+        body.printing { background: #fff; padding: 0; }
+        body.printing .container { max-width: none; width: 192mm; }
+        body.printing .tab-nav,
+        body.printing header,
+        body.printing .notice,
+        body.printing .no-print { display: none !important; }
+        body.printing .tab-content { display: block !important; }
+        body.printing a { border-bottom: none; }
+        /* Never split a table row or a list item across pages */
+        body.printing tr, body.printing li { break-inside: avoid; }
+        body.printing h2 { break-after: avoid; }
+        /* Appendix pages: drop the card frame so split pages stay clean */
+        body.printing .links-section { border: none; border-radius: 0; padding: 4px 2px; }
+        body.printing .panel-title { break-after: avoid; }
+        body.printing .hero-image { height: 230px; }
+        /* Print only the itinerary: drop everything after the photo gallery
+           except the signature shot block and the warning notes */
+        body.printing .photo-gallery ~ :not(.mvp-highlight):not(.warning-box) { display: none !important; }
+        body.printing .hero-overlay { padding: 28px 20px 12px; }
+        body.printing .day-body { padding: 14px 20px; }
+        body.printing .accommodation-badge { margin-bottom: 10px; align-self: flex-start; }
+        /* Card is stretched to the page height by script; push photos and
+           the signature shot to the bottom so every page ends on the same line. */
+        body.printing .day-card-rich { display: flex; flex-direction: column; }
+        body.printing .day-card-rich .hero-image { flex-shrink: 0; }
+        body.printing .day-card-rich .day-body { flex: 1; display: flex; flex-direction: column; }
+        body.printing .day-card-rich .photo-gallery { margin-top: auto; }
+        body.printing .timeline {
+            column-count: 2;
+            column-gap: 36px; /* right column's dots sit inside this gap */
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+        /* One long line cannot follow a two-column timeline, so each item
+           draws its own segment from its dot down to the next item's dot. */
+        body.printing .timeline::before { display: none; }
+        /* Day 2 has few items: keep a single column */
+        body.printing #day2 .timeline { column-count: 1; padding-left: 28px; }
+        body.printing .timeline-item { margin-bottom: 8px; break-inside: avoid; gap: 10px; }
+        /* The time is set smaller (0.88em) than the title (1em), so with the
+           shared 1.7 line-height its line box is shorter and the text sits
+           higher. Match the title's line box (1.7 / 0.88) so both are
+           vertically centred on the dot. */
+        body.printing .timeline-time { min-width: 44px; line-height: calc(1.7 / 0.88); }
+        /* The two print columns are narrow, so CJK text would otherwise wrap
+           in the middle of a word (e.g. 展|覽, 車|停). keep-all breaks only at
+           spaces and punctuation; overflow-wrap is the fallback for a run that
+           is too long for one line; text-wrap avoids one-character last lines. */
+        body.printing .timeline-content strong,
+        body.printing .timeline-content p,
+        body.printing .mvp-text p,
+        body.printing .warning-box {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            text-wrap: pretty;
+        }
+        body.printing .timeline-item::before { z-index: 1; }
+        body.printing .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -19px; /* dot spans -25px..-12px, centre -18.5px */
+            top: 12px;
+            bottom: -15px; /* 8px item gap + 7px down to the next dot */
+            width: 1px;
+            background: #d2c9ba;
+            z-index: 0;
+        }
+        body.printing .timeline-item:last-child::after,
+        body.printing .timeline-item.col-end::after { display: none; }
+        body.printing .photo-gallery { margin-bottom: 10px; gap: 8px; }
+        body.printing .gallery-item { aspect-ratio: 4 / 3; }
+        body.printing .mvp-highlight { padding: 8px 14px; margin-bottom: 0; }
+        body.printing .info-grid { margin-bottom: 10px; }
+        body.printing .info-card { padding: 4px 6px; }
+        body.printing .warning-box { padding: 6px 12px; margin: 0; break-inside: avoid; }
+        /* Warnings sit at the bottom of the page, below the signature shot */
+        body.printing .photo-gallery ~ .warning-box { margin-top: 8px; }
+    
+        /* Australia trip: items still to be booked */
+        .tobook {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 0 8px;
+            border-radius: 3px;
+            border: 1px solid var(--copper);
+            color: var(--copper);
+            font-size: 0.74em;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            vertical-align: 2px;
+        }
+        .tab-nav label.grp-syd { --grp: #61738a; }
+        .tab-nav label.grp-mel { --grp: #a6755a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>2027 澳洲 雪梨＋墨爾本 6/4-6/14</h1>
+            <div class="flight-info">
+                <p>Day  1｜6/4（五）晚上 TPE 出發（紅眼班機）</p>
+                <p>Day 10｜6/13（日）MEL 返台・6/14（一）清晨抵達</p>
+            </div>
+        </header>
+
+        <div class="notice">
+            <strong>注意：</strong>6 月是澳洲冬天，日落約 17:00；6/12–6/14 是英王誕辰連假，菲利普島團與回程機票請優先預訂。標示 <span class="tobook">需預訂</span> 的項目尚未訂。
+        </div>
+
+        <!-- Tab Navigation -->
+        <input type="radio" name="dtab" id="d2" checked="">
+        <input type="radio" name="dtab" id="d3">
+        <input type="radio" name="dtab" id="d4">
+        <input type="radio" name="dtab" id="d5">
+        <input type="radio" name="dtab" id="d6">
+        <input type="radio" name="dtab" id="d7">
+        <input type="radio" name="dtab" id="d8">
+        <input type="radio" name="dtab" id="d9">
+        <input type="radio" name="dtab" id="d10">
+        <input type="radio" name="dtab" id="dlnk">
+        <input type="radio" name="dtab" id="dfood">
+        <input type="radio" name="dtab" id="ddine">
+
+        <div class="tab-nav">
+            <label for="d2" class="grp-syd">Day 2</label>
+            <label for="d3" class="grp-syd">Day 3</label>
+            <label for="d4" class="grp-syd">Day 4</label>
+            <label for="d5" class="grp-syd">Day 5</label>
+            <label for="d6" class="grp-mel">Day 6</label>
+            <label for="d7" class="grp-mel">Day 7</label>
+            <label for="d8" class="grp-mel">Day 8</label>
+            <label for="d9" class="grp-mel">Day 9</label>
+            <label for="d10" class="grp-mel">Day 10</label>
+            <label for="dlnk" class="lnk">預訂清單</label>
+            <label for="dfood" class="food">美食清單</label>
+            <label for="ddine" class="wine">行前準備</label>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="tab-content t2" id="day2">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/North_view_of_Sydney_Opera_House%2C_the_Rocks_and_Sydney_CBD_20230223_1.jpg/1280px-North_view_of_Sydney_Opera_House%2C_the_Rocks_and_Sydney_CBD_20230223_1.jpg" alt="Circular Quay" style="object-position: center 55%;">
+                    <div class="hero-overlay">
+                        <h2>Day 2｜6/5（六）</h2>
+                        <p>抵達雪梨 → 港灣散步 → Vivid 首夜</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">雪梨住宿（環形碼頭／岩石區）</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">早上</div>
+                            <div class="timeline-content">
+                                <strong>抵達雪梨機場 → 市區飯店寄放行李</strong>
+                                <p>紅眼班機抵達，搭機場快線火車到 Circular Quay 約 15–20 分鐘</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:00</div>
+                            <div class="timeline-content">
+                                <strong>岩石區週末市集（The Rocks Markets）</strong>
+                                <p>週六、週日營業。手工派、早午餐、小店慢慢逛</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">13:30</div>
+                            <div class="timeline-content">
+                                <strong>沿港灣步道 → 雪梨歌劇院</strong>
+                                <p>環形碼頭走到歌劇院前廣場，再穿過皇家植物園</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">15:00</div>
+                            <div class="timeline-content">
+                                <strong>回飯店 check-in、小睡補眠</strong>
+                                <p>紅眼班機後先休息，晚上才有體力</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">16:30</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 麥覺理夫人座椅（Mrs Macquarie’s Chair）夕陽</strong>
+                                <p>歌劇院＋海港大橋同框，日落約 16:55</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">18:00</div>
+                            <div class="timeline-content">
+                                <strong>Vivid Sydney 首夜（環形碼頭一帶）</strong>
+                                <p>每晚 18:00–23:00。歌劇院投影、海關大樓燈光。週六人最多，看 1–1.5 小時就好</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">20:00</div>
+                            <div class="timeline-content">
+                                <strong>附近晚餐 → 早點休息</strong>
+                                <p>渡輪賞燈改到 6/8 平日晚上</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Sydney_%28AU%29%2C_The_Rocks_--_2019_--_2133.jpg/1280px-Sydney_%28AU%29%2C_The_Rocks_--_2019_--_2133.jpg" alt="岩石區">
+                            <span class="gallery-caption">岩石區</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mrs_Macquarie%27s_Chair_2013.jpg" alt="麥覺理夫人座椅">
+                            <span class="gallery-caption">麥覺理夫人座椅</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Vivid_Sydney_2024_-_Bright_Lights_Big_City.jpg" alt="Vivid Sydney 燈光">
+                            <span class="gallery-caption">Vivid Sydney 燈光</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>麥覺理夫人座椅：歌劇院＋海港大橋夕陽（16:30–17:00）｜晚上環形碼頭 Vivid 燈光</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">✈️</span></div>
+                            <div class="info-label">抵達</div>
+                            <div class="info-value">紅眼班機</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌅</span></div>
+                            <div class="info-label">日落</div>
+                            <div class="info-value">~16:55</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">💡</span></div>
+                            <div class="info-label">Vivid</div>
+                            <div class="info-value">18:00–23:00</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>紅眼班機抵達當天別排太滿。週六晚上 Vivid 人潮最多，注意隨身物品，回程車站可能要排隊。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://www.vividsydney.com/" target="_blank"><span class="emo">🔗</span> Vivid Sydney 官網</a>
+                    </div>
+                    <div class="panel stay">
+                        <strong class="panel-title"><span class="emo">🏠</span> 雪梨住宿建議（6/5–6/9，4 晚）</strong>
+                        <p class="panel-text"><span class="emo">⚠️</span> Vivid 期間港邊飯店很搶，越早訂越好。尚未訂房</p>
+                        <ul class="plain-list">
+                            <li><strong>環形碼頭／岩石區</strong>：走路就到 Vivid 主場、渡輪碼頭、機場快線車站</li>
+                            <li><strong>達令港／Barangaroo</strong>：Vivid 另一個主場，往魚市場近</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="tab-content t3" id="day3">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Bondi_from_above.jpg" alt="Bondi Beach" style="object-position: center 50%;">
+                    <div class="hero-overlay">
+                        <h2>Day 3｜6/6（日）</h2>
+                        <p>邦代懸崖步道 → 市中心百年建築 → 達令港夜燈</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">雪梨住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">07:45</div>
+                            <div class="timeline-content">
+                                <strong>市區出發 → 邦代海灘</strong>
+                                <p>火車到 Bondi Junction 轉公車，約 40 分鐘</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">08:30</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> Bondi to Coogee 海岸懸崖步道</strong>
+                                <p>約 6 km、1.5–2 小時。冬天早上光線好、風較小，沿途 Tamarama、Bronte 海灣</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:30</div>
+                            <div class="timeline-content">
+                                <strong>Coogee 午餐</strong>
+                                <p>海灘旁咖啡館、炸魚薯條</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">13:00</div>
+                            <div class="timeline-content">
+                                <strong>公車回市區</strong>
+                                <p>約 40 分鐘</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:00</div>
+                            <div class="timeline-content">
+                                <strong>海德公園 → 聖母主教座堂（St Mary’s Cathedral）</strong>
+                                <p>哥德式大教堂，免費入內</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">15:00</div>
+                            <div class="timeline-content">
+                                <strong>維多利亞女王大廈（QVB）</strong>
+                                <p>週日較早關門（約 17:00，出發前確認），16:00 前到</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">18:00</div>
+                            <div class="timeline-content">
+                                <strong>達令港 Vivid 夜燈</strong>
+                                <p>Cockle Bay 水上燈光表演，週邊餐廳吃晚餐</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery two-col">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/St_Mary%27s_Cathedral%2C_Sydney_HDR_b.jpg" alt="聖母主教座堂">
+                            <span class="gallery-caption">聖母主教座堂</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/2019-04-10_Sydney_CBD_view_from_Pyrmont_at_sunset.jpg/1280px-2019-04-10_Sydney_CBD_view_from_Pyrmont_at_sunset.jpg" alt="達令港">
+                            <span class="gallery-caption">達令港</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>Bondi Icebergs 海水泳池與邦代海灣（步道起點）｜晚上達令港水上燈光</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🥾</span></div>
+                            <div class="info-label">步道</div>
+                            <div class="info-value">約 6km／2h</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌅</span></div>
+                            <div class="info-label">日落</div>
+                            <div class="info-value">~16:55</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">💳</span></div>
+                            <div class="info-label">交通</div>
+                            <div class="info-value">週日全日上限</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>週日刷信用卡或 Opal 卡搭大眾運輸有全日上限優惠。懸崖步道風大，帶防風外套。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://transportnsw.info/" target="_blank"><span class="emo">🔗</span> Transport NSW 交通查詢</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="tab-content t4" id="day4">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Three_Sisters_from_echo_point.jpg/1280px-Three_Sisters_from_echo_point.jpg" alt="Three Sisters (Australia)" style="object-position: center 55%;">
+                    <div class="hero-overlay">
+                        <h2>Day 4｜6/7（一）</h2>
+                        <p>藍山國家公園一日團</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">雪梨住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">07:00</div>
+                            <div class="timeline-content">
+                                <strong>一日團集合出發 <span class="tobook">需預訂</span></strong>
+                                <p>依團體集合點，約 1.5–2 小時車程</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 回音角（Echo Point）三姐妹岩</strong>
+                                <p>早上霧散後最清楚</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">10:30</div>
+                            <div class="timeline-content">
+                                <strong>Scenic World 三種纜車</strong>
+                                <p>Scenic Railway 陡坡小火車、Skyway 空中纜車、Cableway 穿越雨林谷底（確認團費是否含票）</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">13:00</div>
+                            <div class="timeline-content">
+                                <strong>蘿拉小鎮（Leura）午餐 + 散步</strong>
+                                <p>歐風小鎮，Mall 大街咖啡館、小店</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">15:30</div>
+                            <div class="timeline-content">
+                                <strong>返回雪梨</strong>
+                                <p>部分團會停雪梨奧林匹克公園或搭渡輪回市區</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">18:30</div>
+                            <div class="timeline-content">
+                                <strong>回到市區，晚餐後早點休息</strong>
+                                <p>明天上午要搭渡輪</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery two-col">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Scenic_World_Cable_Car_from_Duke_%26_Duchess_of_York_Lookout.jpg" alt="Scenic World 纜車">
+                            <span class="gallery-caption">Scenic World 纜車</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Leura_bm.jpg" alt="蘿拉小鎮">
+                            <span class="gallery-caption">蘿拉小鎮</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>回音角三姐妹岩全景（上午霧散後）</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚌</span></div>
+                            <div class="info-label">形式</div>
+                            <div class="info-value">一日團</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌡️</span></div>
+                            <div class="info-label">氣溫</div>
+                            <div class="info-value">約 2–10°C</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">⏱️</span></div>
+                            <div class="info-label">時間</div>
+                            <div class="info-value">約 7:00–18:30</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>藍山比市區冷很多，6 月早晚可能接近 0°C，要帶保暖外套、毛帽。週一是平日，不是連假。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://www.scenicworld.com.au/" target="_blank"><span class="emo">🔗</span> Scenic World 官網</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="tab-content t5" id="day5">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Sydney_opera_house_side_view.jpg" alt="Sydney Opera House" style="object-position: center 55%;">
+                    <div class="hero-overlay">
+                        <h2>Day 5｜6/8（二）</h2>
+                        <p>塔龍加動物園 → 新魚市場 → Vivid 夜間渡輪</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">雪梨住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <strong>環形碼頭搭渡輪 → 塔龍加動物園</strong>
+                                <p>船程約 12 分鐘，船上就能拍歌劇院</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">09:30</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 塔龍加動物園（Taronga Zoo）</strong>
+                                <p>無尾熊、袋鼠，長頸鹿背後就是雪梨港。<br>想看海就改去曼利海灘（Manly），兩個只選一個</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">13:00</div>
+                            <div class="timeline-content">
+                                <strong>渡輪回環形碼頭</strong>
+                                <p>午餐在碼頭附近簡單吃</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:30</div>
+                            <div class="timeline-content">
+                                <strong>新雪梨魚市場（Blackwattle Bay 新館）</strong>
+                                <p>2026/1 開幕的新館，現剖生蠔、龍蝦。平日營業到 22:00，各店時間不同</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">17:00</div>
+                            <div class="timeline-content">
+                                <strong>回市區休息、換保暖衣物</strong>
+                                <p>晚上水上風大</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">18:30</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> Vivid 夜間賞燈渡輪 <span class="tobook">需預訂</span></strong>
+                                <p>從水上看歌劇院和海港大橋投影。平日比週末好訂、人少</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg" alt="塔龍加動物園無尾熊">
+                            <span class="gallery-caption">塔龍加動物園無尾熊</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sydney_Harbour_Bridge-16_October_2025.jpg/1280px-Sydney_Harbour_Bridge-16_October_2025.jpg" alt="雪梨海港大橋">
+                            <span class="gallery-caption">雪梨海港大橋</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Vivid_Sydney_2024_-_Bright_Lights_Big_City.jpg" alt="Vivid 水上賞燈">
+                            <span class="gallery-caption">Vivid 水上賞燈</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>塔龍加長頸鹿區俯瞰雪梨港｜Vivid 夜間渡輪：水上看歌劇院投影</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">⛴️</span></div>
+                            <div class="info-label">渡輪</div>
+                            <div class="info-value">約 12 分鐘</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🦪</span></div>
+                            <div class="info-label">魚市場</div>
+                            <div class="info-value">平日到 22:00</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">💡</span></div>
+                            <div class="info-label">Vivid</div>
+                            <div class="info-value">渡輪需預訂</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>塔龍加至少要半天，曼利海灘和動物園只選一個。夜間渡輪要先訂，選 18:30 以後的班次。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://taronga.org.au/" target="_blank"><span class="emo">🔗</span> Taronga Zoo</a>
+                        &nbsp;&nbsp;
+<a href="https://www.sydneyfishmarket.com.au/" target="_blank"><span class="emo">🔗</span> Sydney Fish Market</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="tab-content t6" id="day6">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Flinders_Station_and_trams.jpg" alt="Flinders Street railway station" style="object-position: center 60%;">
+                    <div class="hero-overlay">
+                        <h2>Day 6｜6/9（三）</h2>
+                        <p>飛往墨爾本 → 35 號免費電車漫步</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">墨爾本住宿（CBD）</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <strong>飯店退房 → 雪梨機場</strong>
+                                <p>機場快線火車約 15–20 分鐘</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:30</div>
+                            <div class="timeline-content">
+                                <strong>國內線 雪梨 → 墨爾本 <span class="tobook">需預訂</span></strong>
+                                <p>飛行約 1.5 小時</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:30</div>
+                            <div class="timeline-content">
+                                <strong>SkyBus 進市區 → 放行李</strong>
+                                <p>約 30 分鐘到 Southern Cross 車站</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:00</div>
+                            <div class="timeline-content">
+                                <strong>35 號免費環城電車（City Circle Tram）</strong>
+                                <p>復古電車繞 CBD 一圈，免費區內上下車</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">14:30</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 弗林德斯街車站 → 塗鴉巷（Hosier Lane）</strong>
+                                <p>車站正對面就是塗鴉巷</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">15:30</div>
+                            <div class="timeline-content">
+                                <strong>皇家拱廊（Royal Arcade）+ 布洛克拱廊（Block Arcade）</strong>
+                                <p>19 世紀拱廊商場，馬賽克地磚、玻璃天井</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">18:00</div>
+                            <div class="timeline-content">
+                                <strong>南岸河畔（Southbank）或唐人街晚餐</strong>
+                                <p>亞拉河夜景</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery two-col">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/62/Hosier_Lane_from_Flinders_Street_Melbourne.jpg" alt="塗鴉巷 Hosier Lane">
+                            <span class="gallery-caption">塗鴉巷 Hosier Lane</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Melbourne_Block_Arcade_2014.jpg/1280px-Melbourne_Block_Arcade_2014.jpg" alt="布洛克拱廊">
+                            <span class="gallery-caption">布洛克拱廊</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>弗林德斯街車站黃色立面＋電車（傍晚亮燈）</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">✈️</span></div>
+                            <div class="info-label">航程</div>
+                            <div class="info-value">約 1.5h</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚋</span></div>
+                            <div class="info-label">電車</div>
+                            <div class="info-value">35 號免費</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌅</span></div>
+                            <div class="info-label">日落</div>
+                            <div class="info-value">~17:10</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>墨爾本比雪梨更冷、天氣多變，一天可能有四季。洋蔥式穿法，帶折疊傘。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://www.skybus.com.au/" target="_blank"><span class="emo">🔗</span> SkyBus</a>
+                        &nbsp;&nbsp;
+<a href="https://www.ptv.vic.gov.au/" target="_blank"><span class="emo">🔗</span> PTV 墨爾本交通</a>
+                    </div>
+                    <div class="panel stay">
+                        <strong class="panel-title"><span class="emo">🏠</span> 墨爾本住宿建議（6/9–6/13，4 晚）</strong>
+                        <p class="panel-text"><span class="emo">⚠️</span> 6/12–6/13 碰上連假週末，早點訂。尚未訂房</p>
+                        <ul class="plain-list">
+                            <li><strong>CBD Flinders St／Collins St 一帶</strong>：多數一日團集合點在附近，走路到電車、咖啡巷</li>
+                            <li><strong>Southbank</strong>：河景，往 Skydeck 近</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 7 -->
+        <div class="tab-content t7" id="day7">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/The_Twelve_Apostles_2011.jpg" alt="Twelve Apostles (Victoria)" style="object-position: center 55%;">
+                    <div class="hero-overlay">
+                        <h2>Day 7｜6/10（四）</h2>
+                        <p>大洋路（Great Ocean Road）一日團</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">墨爾本住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">07:00</div>
+                            <div class="timeline-content">
+                                <strong>CBD 集合出發 <span class="tobook">需預訂</span></strong>
+                                <p>建議選小團，平日比較不擠</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:30</div>
+                            <div class="timeline-content">
+                                <strong>托基（Torquay）、大洋路紀念拱門</strong>
+                                <p>沿海公路起點</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">11:30</div>
+                            <div class="timeline-content">
+                                <strong>沿途尤加利樹林找野生無尾熊</strong>
+                                <p>Kennett River 一帶最常見</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:30</div>
+                            <div class="timeline-content">
+                                <strong>阿波羅灣（Apollo Bay）午餐</strong>
+                                <p>海港小鎮</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">15:00</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 十二使徒岩（Twelve Apostles）</strong>
+                                <p>觀景台步道，下午側光</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">16:00</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 洛克阿德峽谷（Loch Ard Gorge）</strong>
+                                <p>峭壁圍住的小海灣</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">16:45</div>
+                            <div class="timeline-content">
+                                <strong>回程（多數團走內陸較快的路線）</strong>
+                                <p>約 20:00–21:00 回到市區</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Aerial_views_of_Loch_Ard_Gorge_and_Port_Campbell_National_Park%2C_Victoria%2C_Australia.webm/500px-Aerial_views_of_Loch_Ard_Gorge_and_Port_Campbell_National_Park%2C_Victoria%2C_Australia.webm.jpg" alt="洛克阿德峽谷">
+                            <span class="gallery-caption">洛克阿德峽谷</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Apollo_Bay_from_Mariners_Lookout.jpg" alt="阿波羅灣">
+                            <span class="gallery-caption">阿波羅灣</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Koala_climbing_tree.jpg" alt="野生無尾熊">
+                            <span class="gallery-caption">野生無尾熊</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>十二使徒岩觀景台（下午側光，日落約 17:10）</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚌</span></div>
+                            <div class="info-label">車程</div>
+                            <div class="info-value">全天約 7–8h</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌬️</span></div>
+                            <div class="info-label">天氣</div>
+                            <div class="info-value">海風強</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">⏱️</span></div>
+                            <div class="info-label">時間</div>
+                            <div class="info-value">約 7:00–20:30</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>全天坐車時間很長，可帶頸枕、零食。海邊風大又冷，帶防風外套。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 8 -->
+        <div class="tab-content t8" id="day8">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/State_Library_of_Victoria_-_right_side.jpg" alt="State Library Victoria" style="object-position: center 50%;">
+                    <div class="hero-overlay">
+                        <h2>Day 8｜6/11（五）</h2>
+                        <p>市區輕鬆日：市場 → 圖書館 → Fitzroy → 夜景</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">墨爾本住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <strong>維多利亞女王市場（Queen Victoria Market）</strong>
+                                <p>週五有營業（週一、週三公休），下午約 15:00 收攤。平日人比週六少</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:30</div>
+                            <div class="timeline-content">
+                                <strong>American Doughnut Kitchen 果醬甜甜圈</strong>
+                                <p>市場餐車老字號，現炸熱的</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:30</div>
+                            <div class="timeline-content">
+                                <strong>採買伴手禮</strong>
+                                <p>市場雜貨區</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:00</div>
+                            <div class="timeline-content">
+                                <strong>走到維多利亞州立圖書館</strong>
+                                <p>從市場走路約 10 分鐘</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">12:15</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> La Trobe 閱覽室八角穹頂</strong>
+                                <p>上層迴廊往下拍最好看，免費</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:00</div>
+                            <div class="timeline-content">
+                                <strong>電車到菲茨羅伊（Fitzroy）</strong>
+                                <p>Brunswick St、Gertrude St 精品咖啡、古著、選物店</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">18:30</div>
+                            <div class="timeline-content">
+                                <strong>尤利卡 88 觀景台（Melbourne Skydeck）</strong>
+                                <p>天黑後看城市夜景</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-gallery two-col">
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/The_Fitzroy_skyline.jpg" alt="菲茨羅伊">
+                            <span class="gallery-caption">菲茨羅伊</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Eureka_Tower%2C_August_2010.png" alt="尤利卡大樓">
+                            <span class="gallery-caption">尤利卡大樓</span>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>州立圖書館 La Trobe 閱覽室八角穹頂（上層迴廊往下拍）</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚶</span></div>
+                            <div class="info-label">節奏</div>
+                            <div class="info-value">輕鬆市區日</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🍩</span></div>
+                            <div class="info-label">必吃</div>
+                            <div class="info-value">果醬甜甜圈</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌃</span></div>
+                            <div class="info-label">夜景</div>
+                            <div class="info-value">Skydeck</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>原本 6/11 的企鵝島團已移到 6/12，避免連續兩天長途一日團。今天早點休息，明天回來會很晚。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://qvm.com.au/" target="_blank"><span class="emo">🔗</span> Queen Victoria Market</a>
+                        &nbsp;&nbsp;
+<a href="https://www.slv.vic.gov.au/" target="_blank"><span class="emo">🔗</span> State Library Victoria</a>
+                        &nbsp;&nbsp;
+<a href="https://www.melbourneskydeck.com.au/" target="_blank"><span class="emo">🔗</span> Melbourne Skydeck</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 9 -->
+        <div class="tab-content t9" id="day9">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Eudyptula_minor_Bruny_1.jpg" alt="Little penguin" style="object-position: center 50%;">
+                    <div class="hero-overlay">
+                        <h2>Day 9｜6/12（六）</h2>
+                        <p>普芬比利蒸汽小火車 ＋ 菲利普島企鵝歸巢</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">墨爾本住宿</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">08:30</div>
+                            <div class="timeline-content">
+                                <strong>CBD 集合出發 <span class="tobook">需預訂</span></strong>
+                                <p>連假第一天，這一團最需要優先訂</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">10:00</div>
+                            <div class="timeline-content">
+                                <strong><span class="emo">📸</span> 普芬比利蒸汽小火車（Puffing Billy）</strong>
+                                <p>坐在窗邊把腳伸出車外，穿過丹頓農山脈森林木橋</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:00</div>
+                            <div class="timeline-content">
+                                <strong>丹頓農山區午餐</strong>
+                                <p>依團體安排</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">14:30</div>
+                            <div class="timeline-content">
+                                <strong>前往菲利普島（Phillip Island）</strong>
+                                <p>約 2 小時車程，連假可能塞車</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">16:00</div>
+                            <div class="timeline-content">
+                                <strong>諾比司岬（Nobbies）海岸木棧道</strong>
+                                <p>看海景、海鳥</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">17:30</div>
+                            <div class="timeline-content">
+                                <strong>企鵝歸巢（Penguin Parade）</strong>
+                                <p>日落後小企鵝成群上岸回巢，看台禁止拍照</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">19:00</div>
+                            <div class="timeline-content">
+                                <strong>回程</strong>
+                                <p>約 22:00–22:30 回到市區</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>普芬比利火車窗邊坐姿照（上午）｜企鵝歸巢禁拍照，用眼睛記住</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚂</span></div>
+                            <div class="info-label">火車</div>
+                            <div class="info-value">普芬比利</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🐧</span></div>
+                            <div class="info-label">企鵝</div>
+                            <div class="info-value">日落後上岸</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🌡️</span></div>
+                            <div class="info-label">海邊</div>
+                            <div class="info-value">約 5–8°C</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>企鵝看台在海邊吹風一小時以上，要穿最保暖的羽絨外套、毛帽、手套。連假週六團比較擠，越早訂越好。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://puffingbilly.com.au/" target="_blank"><span class="emo">🔗</span> Puffing Billy</a>
+                        &nbsp;&nbsp;
+<a href="https://www.penguins.org.au/" target="_blank"><span class="emo">🔗</span> Phillip Island Nature Parks</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 10 -->
+        <div class="tab-content t10" id="day10">
+            <div class="day-card day-card-rich">
+                <div class="hero-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Degraves_Street%2C_Melbourne%2C_February_2022.jpg/1280px-Degraves_Street%2C_Melbourne%2C_February_2022.jpg" alt="Degraves Street" style="object-position: center 50%;">
+                    <div class="hero-overlay">
+                        <h2>Day 10｜6/13（日）</h2>
+                        <p>Degraves 咖啡巷早午餐 → 返台</p>
+                    </div>
+                </div>
+                <div class="day-body">
+                    <div class="accommodation-badge">返程日</div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">09:00</div>
+                            <div class="timeline-content">
+                                <strong>Degraves Street 咖啡巷</strong>
+                                <p>最後一頓澳式早午餐：Flat White 配班尼迪克蛋</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">10:30</div>
+                            <div class="timeline-content">
+                                <strong>Centre Place 小巷、Flinders Lane 散步</strong>
+                                <p>最後採買</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">12:00</div>
+                            <div class="timeline-content">
+                                <strong>回飯店拿行李</strong>
+                                <p>依班機時間調整</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">—</div>
+                            <div class="timeline-content">
+                                <strong>SkyBus 前往墨爾本機場</strong>
+                                <p>連假期間建議提早 3 小時出門</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight">
+                            <div class="timeline-time">—</div>
+                            <div class="timeline-content">
+                                <strong>墨爾本 → 台灣 <span class="tobook">需預訂</span></strong>
+                                <p>買雪梨進、墨爾本出的開口票。搭晚班機約 6/14 清晨抵台</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mvp-highlight">
+                        <div class="mvp-icon"><span class="emo">📸</span></div>
+                        <div class="mvp-text">
+                            <strong>經典取景</strong>
+                            <p>Degraves Street 咖啡巷戶外座位＋石板小巷</p>
+                        </div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">☕</span></div>
+                            <div class="info-label">早午餐</div>
+                            <div class="info-value">Degraves St</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">🚌</span></div>
+                            <div class="info-label">機場</div>
+                            <div class="info-value">SkyBus</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><span class="emo">✈️</span></div>
+                            <div class="info-label">抵台</div>
+                            <div class="info-value">約 6/14 清晨</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <span class="warning-icon"><span class="emo">⚠️</span></span>
+                        <span>6/13 是連假中間，回程機票可能比較貴，越早訂越好。</span>
+                    </div>
+                    <div class="cta-link">
+                        <a href="https://www.skybus.com.au/" target="_blank"><span class="emo">🔗</span> SkyBus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking checklist -->
+        <div class="tab-content tlnk" id="links">
+            <div class="links-section">
+                <h2><span class="emo">🎫</span> 一定要先訂（依優先順序）</h2>
+                <ul>
+                    <li><strong>國際機票</strong>：6/4（五）晚 TPE → SYD，6/13（日）MEL → TPE 開口票。回程碰上連假，越早買越好</li>
+                    <li><strong>Day 9｜6/12（六）</strong><a href="https://puffingbilly.com.au/" target="_blank">普芬比利蒸汽火車</a>＋<a href="https://www.penguins.org.au/" target="_blank">菲利普島企鵝</a>一日團：連假第一天，最搶手</li>
+                    <li><strong>Day 5｜6/8（二）</strong><a href="https://www.vividsydney.com/" target="_blank">Vivid Sydney</a> 夜間賞燈渡輪（18:30 以後）</li>
+                    <li><strong>Day 7｜6/10（四）</strong>大洋路小團</li>
+                    <li><strong>Day 4｜6/7（一）</strong>藍山一日團（確認是否含 <a href="https://www.scenicworld.com.au/" target="_blank">Scenic World</a> 纜車票）</li>
+                    <li><strong>Day 6｜6/9（三）</strong>雪梨 → 墨爾本國內線（上午班次）</li>
+                    <li><strong>住宿</strong>：雪梨 6/5–6/9（4 晚，環形碼頭／岩石區）、墨爾本 6/9–6/13（4 晚，CBD）</li>
+                </ul>
+            </div>
+            <div class="links-section">
+                <h2><span class="emo">💶</span> 現場買或線上買都可以</h2>
+                <ul>
+                    <li>Day 5｜6/8（二）<a href="https://taronga.org.au/" target="_blank">塔龍加動物園</a>：線上買通常比較便宜</li>
+                    <li>Day 8｜6/11（五）<a href="https://www.melbourneskydeck.com.au/" target="_blank">Melbourne Skydeck</a></li>
+                    <li>Day 6｜6/9（三）<a href="https://www.skybus.com.au/" target="_blank">SkyBus</a> 機場巴士：來回票可線上買</li>
+                </ul>
+            </div>
+            <div class="links-section">
+                <h2><span class="emo">🆓</span> 免費景點</h2>
+                <ul>
+                    <li>岩石區週末市集、雪梨歌劇院外觀、麥覺理夫人座椅、Vivid 燈光（陸上觀賞）</li>
+                    <li>Bondi to Coogee 海岸步道、海德公園、聖母主教座堂、QVB</li>
+                    <li>新雪梨魚市場（入場免費）、35 號環城電車、塗鴉巷、拱廊商場</li>
+                    <li>維多利亞女王市場、州立圖書館、Degraves Street</li>
+                </ul>
+            </div>
+            <div class="links-section no-print">
+                <h2>官方網站（建議出發前一個月再次確認）</h2>
+                <ul>
+                    <li><a href="https://www.vividsydney.com/" target="_blank">Vivid Sydney</a>（2027/5/28–6/19，每晚 18:00–23:00）</li>
+                    <li><a href="https://www.sydneyfishmarket.com.au/" target="_blank">Sydney Fish Market</a></li>
+                    <li><a href="https://transportnsw.info/" target="_blank">Transport NSW（雪梨交通）</a></li>
+                    <li><a href="https://www.ptv.vic.gov.au/" target="_blank">PTV（墨爾本交通）</a></li>
+                    <li><a href="https://www.bom.gov.au/" target="_blank">Bureau of Meteorology（澳洲氣象局）</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Food list -->
+        <div class="tab-content tfood" id="food">
+            <div class="links-section">
+                <h2>行程中的美食點</h2>
+                <p class="lead">綠底為推薦優先。店家營業時間以官網或 Google Maps 為準，出發前再確認一次。</p>
+                <div class="table-wrap">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Day｜地點</th>
+                            <th>店家</th>
+                            <th>特色與備註</th>
+                            <th>營業時間</th>
+                            <th>地圖</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td>Day 2<br>岩石區</td>
+                            <td><strong>The Rocks Markets</strong></td>
+                            <td>手工派、早午餐攤位</td>
+                            <td>週六、週日</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Rocks+Markets" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr>
+                            <td>Day 3<br>Coogee</td>
+                            <td>Coogee 海灘咖啡館</td>
+                            <td>步道終點午餐、炸魚薯條</td>
+                            <td>—</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Coogee+海灘咖啡館" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>Day 5<br>Blackwattle Bay</td>
+                            <td><strong>新雪梨魚市場</strong></td>
+                            <td>現剖生蠔、龍蝦、海鮮拼盤</td>
+                            <td>日–四 07:00–22:00<br>五、六 07:00–24:00</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=新雪梨魚市場" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr>
+                            <td>Day 4<br>Leura</td>
+                            <td>Leura Mall 咖啡館</td>
+                            <td>藍山小鎮午餐、司康</td>
+                            <td>依店家</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Leura+Mall+咖啡館" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>Day 8<br>墨爾本 CBD</td>
+                            <td><strong>American Doughnut Kitchen</strong></td>
+                            <td>QVM 果醬甜甜圈，現炸</td>
+                            <td>依市場營業日</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=American+Doughnut+Kitchen" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr>
+                            <td>Day 8<br>Fitzroy</td>
+                            <td>Brunswick St 一帶</td>
+                            <td>精品咖啡、早午餐</td>
+                            <td>依店家</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Brunswick+St+一帶" target="_blank">Maps</a></td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>Day 10<br>墨爾本 CBD</td>
+                            <td><strong>Degraves Street</strong></td>
+                            <td>Flat White＋班尼迪克蛋</td>
+                            <td>早上即開</td>
+                            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Degraves+Street" target="_blank">Maps</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trip prep -->
+        <div class="tab-content tdine" id="prep">
+            <div class="links-section">
+                <h2><span class="emo">🧥</span> 天氣與衣著（6 月是澳洲冬天）</h2>
+                <ul>
+                    <li><strong>雪梨</strong>：白天約 9–18°C，晴天多，早晚涼</li>
+                    <li><strong>藍山</strong>：約 2–10°C，早晚可能接近 0°C</li>
+                    <li><strong>墨爾本</strong>：白天約 7–14°C，天氣多變、常下小雨</li>
+                    <li><strong>大洋路、菲利普島</strong>：海風很強，看企鵝要穿羽絨外套＋毛帽＋手套</li>
+                    <li>日照短：雪梨日落約 16:55、墨爾本約 17:10，戶外行程排在白天</li>
+                </ul>
+            </div>
+            <div class="links-section">
+                <h2><span class="emo">📅</span> 連假與活動</h2>
+                <ul>
+                    <li><strong>英王誕辰連假</strong>：6/12（六）–6/14（一），新南威爾斯州和維多利亞州都放假</li>
+                    <li><strong>Vivid Sydney</strong>：5/28–6/19，你在雪梨的每一天都在檔期內</li>
+                    <li>週六晚上 Vivid 人潮最多；渡輪賞燈排在 6/8 平日</li>
+                </ul>
+            </div>
+            <div class="links-section">
+                <h2><span class="emo">🚆</span> 交通</h2>
+                <ul>
+                    <li><strong>雪梨</strong>：火車、公車、渡輪都能直接刷信用卡（或用 Opal 卡），週日有全日上限優惠</li>
+                    <li><strong>墨爾本</strong>：CBD 免費電車區內搭電車免費；區外要用 myki 卡</li>
+                    <li><strong>機場</strong>：雪梨搭機場快線火車；墨爾本搭 SkyBus 到 Southern Cross 約 30 分鐘</li>
+                </ul>
+            </div>
+            <div class="links-section">
+                <h2><span class="emo">🕐</span> 時差與其他</h2>
+                <ul>
+                    <li>6 月澳洲東部比台灣快 2 小時（沒有夏令時間）</li>
+                    <li>電壓 230V，插座是八字型（Type I），要帶轉接頭</li>
+                    <li>入境澳洲需要先辦 ETA 電子簽證；食物入境申報很嚴格</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scale each day tab (Day 2 - Day 12) so it fits on one A4 page when printing.
+        (function () {
+            var PAGE_HEIGHT_MM = 281; // A4 297mm minus 2 x 8mm @page margin
+            var SAFETY_PX = 10;
+            var MIN_ZOOM = 0.3;
+            var avail = PAGE_HEIGHT_MM * 96 / 25.4 - SAFETY_PX;
+
+            function days() {
+                return document.querySelectorAll('.tab-content[id^="day"]');
+            }
+
+            function height(el) {
+                return el.getBoundingClientRect().height;
+            }
+
+            // All day tabs share one zoom so the text size is identical on every
+            // page. Days that would overflow at that zoom shrink their photos
+            // (hero banner and gallery) instead of their text.
+            var HERO_MAX_PX = 230, HERO_MIN_PX = 130;
+            var GALLERY_MAX_RATIO = 2.4, GALLERY_MIN_RATIO = 4 / 3; // width / height
+
+            function setCompress(tab, c) {
+                var hero = tab.querySelector('.hero-image');
+                if (hero) hero.style.height = (HERO_MAX_PX - c * (HERO_MAX_PX - HERO_MIN_PX)) + 'px';
+                var ratio = GALLERY_MIN_RATIO + c * (GALLERY_MAX_RATIO - GALLERY_MIN_RATIO);
+                tab.querySelectorAll('.gallery-item').forEach(function (g) {
+                    g.style.aspectRatio = String(ratio);
+                });
+            }
+
+            function clearDay(tab) {
+                tab.style.zoom = '';
+                var card = tab.querySelector('.day-card');
+                if (card) card.style.height = '';
+                var hero = tab.querySelector('.hero-image');
+                if (hero) hero.style.height = '';
+                tab.querySelectorAll('.gallery-item').forEach(function (g) {
+                    g.style.aspectRatio = '';
+                });
+            }
+
+            // Smallest photo compression (0..1) that lets the tab fit at zoom z,
+            // or -1 if it cannot fit even with fully compressed photos.
+            function compressionFor(tab, z, limit) {
+                tab.style.zoom = z;
+                setCompress(tab, 0);
+                if (height(tab) <= limit) return 0;
+                setCompress(tab, 1);
+                if (height(tab) > limit) return -1;
+                var lo = 0, hi = 1;
+                for (var step = 0; step < 10; step++) {
+                    var mid = (lo + hi) / 2;
+                    setCompress(tab, mid);
+                    if (height(tab) <= limit) { hi = mid; } else { lo = mid; }
+                }
+                return hi;
+            }
+
+            function fitDays() {
+                document.body.classList.add('printing');
+                var container = document.querySelector('.container');
+                var list = days();
+                var limits = [];
+                for (var i = 0; i < list.length; i++) {
+                    clearDay(list[i]);
+                    // The first day shares its page with the header and notice.
+                    var offset = i === 0
+                        ? list[i].getBoundingClientRect().top - container.getBoundingClientRect().top
+                        : 0;
+                    limits.push(avail - offset);
+                }
+
+                function allFit(z) {
+                    for (var k = 0; k < list.length; k++) {
+                        if (compressionFor(list[k], z, limits[k]) < 0) return false;
+                    }
+                    return true;
+                }
+
+                // Binary search the largest shared zoom that fits every day.
+                var zoom = 1;
+                if (!allFit(1)) {
+                    var lo = MIN_ZOOM, hi = 1;
+                    for (var step = 0; step < 10; step++) {
+                        var mid = (lo + hi) / 2;
+                        if (allFit(mid)) { lo = mid; } else { hi = mid; }
+                    }
+                    zoom = lo;
+                }
+
+                for (var j = 0; j < list.length; j++) {
+                    compressionFor(list[j], zoom, limits[j]);
+                    stretchToPage(list[j], limits[j], zoom);
+                    markColumnEnds(list[j]);
+                }
+                fitOtherTabs();
+            }
+
+            // Multi-page tabs (links, food, dinner): if the last page holds only
+            // a small leftover, shrink slightly so it folds into the page before.
+            var LEFTOVER_RATIO = 0.25;
+            var OTHER_SAFETY = 0.96; // page breaks never land exactly on the edge
+            function otherTabs() {
+                return document.querySelectorAll('.tab-content:not([id^="day"])');
+            }
+            function fitOtherTabs() {
+                var list = otherTabs();
+                for (var i = 0; i < list.length; i++) {
+                    var tab = list[i];
+                    tab.style.zoom = '';
+                    var pages = height(tab) / avail;
+                    var full = Math.floor(pages);
+                    if (full >= 1 && pages - full > 0 && pages - full < LEFTOVER_RATIO) {
+                        tab.style.zoom = (full / pages) * OTHER_SAFETY;
+                    }
+                }
+            }
+
+            // Grow the day card so its bottom lands on the bottom of the page.
+            // The CSS flex layout then pushes the photos and 經典取景 down.
+            function stretchToPage(tab, limit, zoom) {
+                var card = tab.querySelector('.day-card');
+                if (!card) return;
+                var extra = limit - height(tab);
+                if (extra <= 0) return;
+                var target = (height(card) + extra) / zoom;
+                card.style.height = target + 'px';
+                // Rounding can overshoot by a pixel or two; shrink until it fits.
+                while (height(tab) > limit && target > 0) {
+                    target -= 1;
+                    card.style.height = target + 'px';
+                }
+            }
+
+            // In the two-column print timeline, flag the last item of each
+            // column so its connector line does not run past the column.
+            function markColumnEnds(tab) {
+                var items = tab.querySelectorAll('.timeline-item');
+                for (var i = 0; i < items.length; i++) {
+                    var next = items[i + 1];
+                    var end = !next ||
+                        Math.abs(next.getBoundingClientRect().left - items[i].getBoundingClientRect().left) > 1;
+                    items[i].classList.toggle('col-end', end);
+                }
+            }
+
+            function resetDays() {
+                document.querySelectorAll('.timeline-item.col-end').forEach(function (el) {
+                    el.classList.remove('col-end');
+                });
+                document.body.classList.remove('printing');
+                var list = days();
+                for (var i = 0; i < list.length; i++) clearDay(list[i]);
+                var others = otherTabs();
+                for (var j = 0; j < others.length; j++) others[j].style.zoom = '';
+            }
+
+            window.addEventListener('beforeprint', fitDays);
+            window.addEventListener('afterprint', resetDays);
+        })();
+    </script>
+
+</body></html>
